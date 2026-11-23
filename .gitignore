@@ -1,0 +1,4 @@
+datos_receptor/
+datos_emisor/
+*.scomm
+__pycache__/
