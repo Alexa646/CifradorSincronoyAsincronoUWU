@@ -141,3 +141,4 @@ Los directorios `datos_emisor/` y `datos_receptor/` se crean al ejecutar el
 programa y **no deben compartirse** (están en `.gitignore`).
 # CifradorSincronoyAsincronoUWU
 # Encriptador-de-mensajes
+# Encriptador-de-mensajes
