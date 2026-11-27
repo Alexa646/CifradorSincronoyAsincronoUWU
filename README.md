@@ -19,9 +19,31 @@ La arquitectura, el protocolo y el modelo de amenazas están en
 - Python 3.10 o superior
 - Biblioteca `cryptography` (versión 41 o superior)
 
+Primero compruebe si ya la tiene (en Ubuntu suele venir instalada):
+
 ```bash
-pip install -r requirements.txt
+python3 -c "import cryptography; print(cryptography.__version__)"
 ```
+
+Si imprime una versión, no hay nada que instalar. Si no, según el sistema:
+
+- **Ubuntu / Debian:** `pip install` falla con `externally-managed-environment`
+  (PEP 668). Instale el paquete del sistema:
+
+  ```bash
+  sudo apt install python3-cryptography
+  ```
+
+- **Windows / macOS**, o si prefiere un entorno virtual en Linux:
+
+  ```bash
+  python3 -m venv .venv
+  source .venv/bin/activate        # Windows: .venv\Scripts\activate
+  pip install -r requirements.txt
+  ```
+
+  Con el entorno activado, ejecute los programas con `python` en lugar de
+  `python3`.
 
 Funciona en Linux, macOS y Windows. La captura de la MAC usa `ip neigh` o
 `/proc/net/arp` en Linux y `arp` en los demás sistemas.
@@ -118,3 +140,4 @@ pruebas/               Prueba integral
 Los directorios `datos_emisor/` y `datos_receptor/` se crean al ejecutar el
 programa y **no deben compartirse** (están en `.gitignore`).
 # CifradorSincronoyAsincronoUWU
+# Encriptador-de-mensajes
