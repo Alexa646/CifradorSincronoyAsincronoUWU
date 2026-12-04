@@ -118,7 +118,7 @@ def cmd_procesar(args) -> None:
 def cmd_generar(args) -> None:
     almacen = AlmacenLlaves(BASE)
     if almacen.existe() and not args.forzar:
-        sys.exit("Ya existen llaves. Use --forzar para reemplazarlas (los mensajes pendientes no podrán abrirse).")
+        sys.exit("Ya existen llaves. Para reemplazarlas ejecute:\n  python3 receptor.py generar-llaves --forzar\n(los paquetes cifrados con la llave anterior ya no podrán abrirse).\nSi recuerda la frase de paso, no necesita regenerarlas: use  python3 receptor.py escuchar")
     titulo("Generación del par de llaves RSA")
     almacen.generar()
     Bitacora(BASE / "bitacora.log").registrar("LLAVES_GENERADAS", huella=almacen.huella())
